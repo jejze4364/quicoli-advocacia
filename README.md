@@ -34,9 +34,15 @@ Faça o commit dos arquivos `.html` gerados. Estilos em `assets/style.css`; comp
 
 **Para publicar um novo artigo:** acrescente um item à lista `ARTIGOS` em `fonte/artigos.py` (slug, tag, título, resumo, data, tempo de leitura, corpo em HTML e fontes) e gere de novo. Ele aparece automaticamente na página inicial, em Conteúdos e no sitemap.
 
-## Antes de publicar: dados a preencher
+## Antes de divulgar: dados cadastrais
 
-Procure por `[` nos arquivos de `fonte/`: número da OAB, CNPJ, registro da sociedade, endereço, telefone, WhatsApp, formação e trajetória da fundadora, data das políticas e encarregado de dados. Os mesmos dados estão no início de `fonte/build.py` (`EMAIL`, `TEL`, `WHATS`, `ENDERECO`, `OAB`). Para a foto, coloque o arquivo em `assets/` e substitua o bloco `PORTRAIT` em `fonte/build.py`.
+Todos os dados ficam em **`fonte/dados.py`**: número da OAB, CNPJ, registro da sociedade, endereço, telefone, WhatsApp, LinkedIn, formação e experiência da fundadora, encarregado de dados e foto. Campos vazios simplesmente não aparecem no site, e o gerador avisa quais obrigatórios ainda faltam. O número de inscrição na OAB deve constar antes de divulgar o site.
+
+**Foto:** coloque o arquivo em `assets/` (ex.: `assets/fernanda.jpg`, proporção 4:5) e informe o caminho em `foto`. Enquanto não houver foto, o site mostra um monograma ilustrado.
+
+## Imagens
+
+Todas as imagens são desenhos próprios em SVG (`fonte/ilustracoes.py`): ilustração do topo, ícones das áreas e monograma. A capa de compartilhamento `assets/og.png` (1200 × 630) é gerada por `python3 fonte/capa.py` (requer Playwright). As fontes Newsreader e Inter estão em `assets/fonts/`, sob a SIL Open Font License.
 
 ## Banco de interessados
 

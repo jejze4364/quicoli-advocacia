@@ -7,12 +7,34 @@ MODO = sys.argv[2] if len(sys.argv) > 2 else "pages"  # "pages" (GitHub) ou "cla
 BASE_URL = "https://jejze4364.github.io/quicoli-advocacia/"
 
 # ---------------------------------------------------------------- dados
-EMAIL = "contato@quicoliadvocacia.com.br"
-TEL = "+55 (00) 00000-0000"
-WHATS = "5500000000000"
-ENDERECO = "[Endereço completo], [Cidade] – [UF]"
-OAB = "OAB/[UF] nº [000.000]"
-RAZAO = "Fernanda Quicoli Sociedade Individual de Advocacia"
+from dados import DADOS, OBRIGATORIOS
+from ilustracoes import HERO, ICONES, RETRATO
+
+D = DADOS
+EMAIL = D["email"]
+TEL = D["telefone"]
+WHATS = D["whatsapp"]
+ENDERECO = " — ".join(x for x in (D["endereco"], D["cidade"]) if x)
+OAB = D["oab"]
+RAZAO = D["razao_social"]
+ADVOGADA = f"Advogada, {OAB}" if OAB else "Advogada"
+FALTANDO = [k for k in OBRIGATORIOS if not D.get(k)]
+
+
+def tel_href(t):
+    return "tel:+55" + "".join(c for c in t if c.isdigit())
+
+
+WHATS_BTN = ("<a class=\"whats\" href=\"https://wa.me/" + WHATS + "\" rel=\"noopener\" aria-label=\"Conversar pelo WhatsApp\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z\"/></svg></a>") if WHATS else ""
+
+
+def lista_bio(titulo, itens):
+    return f"<h3>{titulo}</h3><ul>" + "".join(f"<li>{i}</li>" for i in itens) + "</ul>" if itens else ""
+
+
+def li(rotulo, valor):
+    return f"<li><strong>{rotulo}</strong>{valor}</li>" if valor else ""
+
 
 LOGO = """<svg viewBox="0 0 48 48" aria-hidden="true" fill="none">
 <path d="M29.5 35 A15 15 0 1 1 36.1 27.1" stroke="{c}" stroke-width="2.2" stroke-linecap="round"/>
@@ -135,11 +157,12 @@ def page(arquivo, titulo, descricao, corpo, ativo=None, prefix="", extra_head=""
 <meta property="og:title" content="{html.escape(titulo)}">
 <meta property="og:description" content="{html.escape(descricao)}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="{BASE_URL}assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="artifact-thumbnail" href="{prefix}assets/og.png">
 <meta name="theme-color" content="#0F2A3D">
 <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="preload" href="{prefix}assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}assets/style.css">
 {extra_head}
 </head>
@@ -180,21 +203,21 @@ def page(arquivo, titulo, descricao, corpo, ativo=None, prefix="", extra_head=""
       <div>
         <h4>Contato</h4>
         <ul>
-          <li>{ENDERECO}</li>
-          <li><a href="tel:{TEL.replace(' ', '').replace('(', '').replace(')', '').replace('-', '')}">{TEL}</a></li>
+          {f"<li>{ENDERECO}</li>" if ENDERECO else ""}
+          {f'<li><a href="{tel_href(TEL)}">{TEL}</a></li>' if TEL else ""}
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-          <li><a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a></li>
+          {f'<li><a href="{D["linkedin"]}" rel="noopener">LinkedIn</a></li>' if D["linkedin"] else ""}
         </ul>
       </div>
     </div>
     <div class="legal">
-      <span>{RAZAO} · CNPJ [00.000.000/0000-00] · Registro OAB/[UF] nº [0000] · Responsável técnica: Fernanda de Almeida Quicoli, {OAB}</span>
+      <span>{" · ".join(x for x in (RAZAO, ("CNPJ " + D["cnpj"]) if D["cnpj"] else "", ("Registro " + D["registro_sociedade"]) if D["registro_sociedade"] else "", "Responsável técnica: Fernanda de Almeida Quicoli" + (", " + OAB if OAB else "")) if x)}</span>
       <span><a href="{prefix}privacidade.html">Política de privacidade</a> · <a href="{prefix}termos.html">Termos de uso</a>{(' · <a href="' + prefix + 'interessados.html">Área restrita</a>') if MODO == "claude" else ""}</span>
     </div>
     <p class="disclaimer" style="margin-top:18px;font-size:.8rem">As informações deste site têm caráter informativo e não substituem a análise do caso concreto.</p>
   </div>
 </footer>
-<a class="whats" href="https://wa.me/{WHATS}" rel="noopener" aria-label="Conversar pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg></a>
+{WHATS_BTN}
 <script src="{prefix}assets/site.js" defer></script>{scripts}
 </body>
 </html>
@@ -207,7 +230,7 @@ def page(arquivo, titulo, descricao, corpo, ativo=None, prefix="", extra_head=""
 def cards(prefix=""):
     return "\n".join(
         f"""<a class="card" href="{prefix}areas/{a['slug']}.html">
-  <span class="num">{i:02d}</span>
+  <span class="card-top">{ICONES.get(a['slug'], '')}<span class="num">{i:02d}</span></span>
   <h3>{a['titulo']}</h3>
   <p>{a['resumo']}</p>
   <span class="more">Saiba mais →</span>
@@ -251,7 +274,8 @@ CTA_FINAL = """<section class="cta-final white">
   </div>
 </section>"""
 
-PORTRAIT = '<div class="portrait" role="img" aria-label="Espaço para a foto profissional de Fernanda de Almeida Quicoli">' + LOGO.format(c="#0F2A3D") + "<span>Foto profissional</span></div>"
+PORTRAIT = (f'<div class="portrait foto"><img src="{D["foto"]}" alt="Fernanda de Almeida Quicoli" loading="lazy"></div>'
+            if D["foto"] else f'<div class="portrait ilustrado">{RETRATO}</div>')
 
 # ---------------------------------------------------------------- páginas
 JSONLD = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"LegalService","name":"Quicoli Advocacia","description":"Advocacia consultiva empresarial, tributária, patrimonial e sucessória.","url":"https://jejze4364.github.io/quicoli-advocacia/","email":"contato@quicoliadvocacia.com.br","founder":{"@type":"Person","name":"Fernanda de Almeida Quicoli","jobTitle":"Advogada"},"areaServed":"BR","knowsLanguage":"pt-BR"}</script>"""
@@ -259,8 +283,8 @@ JSONLD = """<script type="application/ld+json">{"@context":"https://schema.org",
 def home():
     corpo = f"""
 <section class="hero">
-  <div class="hero-mark">{LOGO.format(c="#0F2A3D")}</div>
-  <div class="container">
+  <div class="container hero-grid">
+    <div>
     <span class="eyebrow">Advocacia consultiva</span>
     <h1>Decisões empresariais com segurança jurídica e visão de negócio.</h1>
     <div class="rule"></div>
@@ -269,6 +293,8 @@ def home():
       <a class="btn btn-primary" href="contato.html">Agendar uma conversa</a>
       <a class="btn btn-ghost" href="areas.html">Conhecer as áreas de atuação</a>
     </div>
+    </div>
+    <div class="hero-figure">{HERO}</div>
   </div>
 </section>
 
@@ -328,8 +354,9 @@ def home():
     <div>
       <span class="eyebrow">A fundadora</span>
       <h2>Fernanda de Almeida Quicoli</h2>
-      <p class="oab">Advogada, {OAB}</p>
-      <p>Fernanda fundou o escritório com uma convicção: boas decisões jurídicas precisam conversar com a realidade financeira de quem as toma. Formada em Direito pela [instituição], com [pós-graduação/MBA em …], atua há [X] anos em [áreas], ao lado de empresários, profissionais liberais e famílias.</p>
+      <p class="oab">{ADVOGADA}</p>
+      <p>Fernanda fundou o escritório com uma convicção: boas decisões jurídicas precisam conversar com a realidade financeira de quem as toma. Atua na advocacia consultiva empresarial, tributária e patrimonial, ao lado de empresários, profissionais liberais e famílias.</p>
+      {("<p>" + "; ".join(D["formacao"]) + ".</p>") if D["formacao"] else ""}
       <p>Seu trabalho combina rigor técnico, linguagem clara e atenção ao impacto prático de cada orientação.</p>
       <a href="sobre.html">Conheça a trajetória de Fernanda →</a>
     </div>
@@ -357,7 +384,7 @@ def sobre():
   <div class="container">
     <span class="eyebrow">Sobre</span>
     <h1>Fernanda de Almeida Quicoli</h1>
-    <p class="lead">Advogada, {OAB}. Fundadora da Quicoli Advocacia.</p>
+    <p class="lead">{ADVOGADA}. Fundadora da Quicoli Advocacia.</p>
   </div>
 </section>
 <section>
@@ -366,9 +393,11 @@ def sobre():
     <div class="prose">
       <h2 style="margin-top:0">Trajetória</h2>
       <p>Fernanda fundou o escritório com uma convicção: boas decisões jurídicas precisam conversar com a realidade financeira de quem as toma.</p>
-      <p>[Formação: graduação em Direito pela instituição, ano.] [Pós-graduação, MBA ou mestrado, se houver; mencionar apenas títulos comprováveis.]</p>
-      <p>[Experiência: escritórios, empresas ou departamentos jurídicos em que atuou, e há quantos anos atua nas áreas empresarial, tributária e patrimonial.]</p>
-      <p>[Participação em comissões da OAB, associações, atividades docentes, publicações e palestras, se houver.]</p>
+      <p>Sua atuação reúne direito empresarial, tributário e patrimonial com atenção ao impacto financeiro de cada orientação: contratos que cabem no caixa, estruturas societárias que acompanham o crescimento e planejamentos sucessórios desenhados para cada família.</p>
+      <p>O trabalho é consultivo e preventivo, com linguagem clara e decisões documentadas, para que o cliente entenda os riscos e as alternativas antes de escolher.</p>
+      {lista_bio("Formação", D["formacao"])}
+      {lista_bio("Experiência", D["experiencia"])}
+      {lista_bio("Atuação institucional", D["atuacao_institucional"])}
     </div>
   </div>
 </section>
@@ -553,11 +582,11 @@ def contato():
     </form>
     <aside>
       <ul class="contact-list">
-        <li><strong>Telefone</strong>{TEL}</li>
-        <li><strong>WhatsApp</strong><a href="https://wa.me/{WHATS}" rel="noopener">Enviar mensagem</a></li>
-        <li><strong>E-mail</strong><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-        <li><strong>Endereço</strong>{ENDERECO}</li>
-        <li><strong>Atendimento</strong>Segunda a sexta, das 9h às 18h</li>
+        {li("Telefone", (f'<a href="{tel_href(TEL)}">{TEL}</a>') if TEL else "")}
+        {li("WhatsApp", (f'<a href="https://wa.me/{WHATS}" rel="noopener">Enviar mensagem</a>') if WHATS else "")}
+        {li("E-mail", f'<a href="mailto:{EMAIL}">{EMAIL}</a>')}
+        {li("Endereço", ENDERECO)}
+        {li("Atendimento", D["atendimento"])}
       </ul>
     </aside>
   </div>
@@ -581,7 +610,7 @@ def contato():
 def legal(arquivo, titulo, paragrafos):
     blocos = "\n".join(f"<h2>{h}</h2><p>{t}</p>" for h, t in paragrafos)
     corpo = f"""
-<section class="page-hero"><div class="container"><h1>{titulo}</h1><p class="lead">Última atualização: [data].</p></div></section>
+<section class="page-hero"><div class="container"><h1>{titulo}</h1><p class="lead">Última atualização: {D["atualizacao_politicas"]}.</p></div></section>
 <section><div class="container prose">{blocos}</div></section>
 """
     page(arquivo, f"{titulo} | Quicoli Advocacia", titulo, corpo)
@@ -589,12 +618,12 @@ def legal(arquivo, titulo, paragrafos):
 
 def paginas_legais():
     legal("privacidade.html", "Política de privacidade", [
-        ("Quem somos", f"{RAZAO}, CNPJ [00.000.000/0000-00], é a controladora dos dados pessoais coletados por este site."),
+        ("Quem somos", f"{RAZAO}" + (f", CNPJ {D['cnpj']}," if D["cnpj"] else "") + " é a controladora dos dados pessoais coletados por este site."),
         ("Dados coletados", "Coletamos apenas os dados informados voluntariamente nos formulários de contato e de newsletter: nome, e-mail, telefone, perfil e assunto."),
         ("Finalidade", "Os dados são usados exclusivamente para responder ao contato, agendar reuniões e, quando autorizado, enviar a newsletter informativa."),
         ("Compartilhamento", "Não vendemos nem compartilhamos dados pessoais com terceiros, exceto prestadores de serviço necessários ao funcionamento do site ou quando exigido por lei."),
         ("Direitos do titular", f"Você pode solicitar acesso, correção, anonimização ou exclusão dos seus dados pelo e-mail {EMAIL}, nos termos da Lei 13.709/2018 (LGPD)."),
-        ("Encarregado de dados", "[Nome do encarregado] — [e-mail]."),
+        ("Encarregado de dados", D["encarregado"] or f"Fernanda de Almeida Quicoli — {EMAIL}."),
     ])
     legal("termos.html", "Termos de uso", [
         ("Caráter informativo", "O conteúdo deste site tem finalidade exclusivamente informativa e não constitui consultoria jurídica. A orientação adequada depende da análise do caso concreto."),
@@ -725,3 +754,5 @@ if MODO == "claude":
 else:
     sitemap()
 print("ok", len(list(OUT.rglob("*.html"))), "páginas")
+if FALTANDO:
+    print("ATENÇÃO — preencha em fonte/dados.py antes de divulgar:", ", ".join(FALTANDO))

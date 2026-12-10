@@ -120,7 +120,8 @@ def email_html(item):
     link = item.meta.get("link", "")
     botao = (f'<p style="margin:28px 0"><a href="{html.escape(link)}" style="background:#0F2A3D;color:#F5F1EA;'
              f'padding:13px 24px;text-decoration:none;font-size:15px;display:inline-block">Ler o artigo completo</a></p>') if link else ""
-    oab = html.escape(env("OAB_INSCRICAO", "OAB/[UF] nº [000.000]"))
+    oab = html.escape(env("OAB_INSCRICAO", ""))
+    cargo = f"Advogada · {oab}" if oab else "Advogada"
     site = html.escape(env("SITE_URL", "https://jejze4364.github.io/quicoli-advocacia/"))
     return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{titulo}</title></head>
 <body style="margin:0;background:#F5F1EA">
@@ -135,7 +136,7 @@ def email_html(item):
   <h1 style="font-family:Georgia,serif;font-weight:normal;color:#0F2A3D;font-size:28px;line-height:1.2;margin:0 0 22px">{titulo}</h1>
   {corpo_html(item.corpo)}
   {botao}
-  <p style="margin:30px 0 0;padding-top:18px;border-top:1px solid #D9D6D0;font-size:14px">Fernanda de Almeida Quicoli<br><span style="color:#6d7276">Advogada · {oab}</span></p>
+  <p style="margin:30px 0 0;padding-top:18px;border-top:1px solid #D9D6D0;font-size:14px">Fernanda de Almeida Quicoli<br><span style="color:#6d7276">{cargo}</span></p>
 </td></tr>
 <tr><td style="padding:20px 36px;background:#F5F1EA;font-family:Arial,sans-serif;font-size:12px;line-height:1.5;color:#6d7276">
   Você recebe este e-mail porque se inscreveu na newsletter da Quicoli Advocacia. Conteúdo informativo, que não substitui a análise do caso concreto.<br>

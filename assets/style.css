@@ -1,3 +1,10 @@
+/* Fontes locais (SIL Open Font License; veja assets/fonts) */
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/newsreader-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/newsreader-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); }
+
 /* Quicoli Advocacia — estilos */
 :root {
   --petroleo: #0F2A3D;
@@ -283,3 +290,17 @@ a.post:hover { border-color: var(--bronze); color: var(--grafite); }
 .aside h3 + p { margin-top: -.2em; }
 .newsletter .nl-status { grid-column: 1 / -1; margin: 0; }
 .newsletter .nl-status:empty { display: none; }
+
+/* Ilustrações */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.hero-figure { position: relative; }
+.hero-art { width: 100%; height: auto; }
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.card-top .num { margin: 0; }
+.ico { width: 30px; height: 30px; color: var(--petroleo); }
+.portrait.ilustrado, .portrait.foto { background: none; display: block; }
+.portrait.ilustrado svg, .portrait.foto img { width: 100%; height: 100%; object-fit: cover; opacity: 1; margin: 0; display: block; }
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hero-figure { max-width: 420px; order: -1; }
+}
