@@ -1,0 +1,50 @@
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gerar páginas a partir de fonte/
+        run: python3 fonte/build.py . pages
+      - name: Conferir se as páginas geradas estão no commit
+        run: git diff --exit-code -- '*.html' sitemap.xml robots.txt || (echo "Rode 'python3 fonte/build.py . pages' e faça o commit das páginas." && exit 1)
+      - name: Verificar links internos
+        run: python3 fonte/verificar_links.py .
+      - name: Montar a pasta publicada (só o site)
+        run: |
+          mkdir _site
+          cp -r *.html areas artigos assets sitemap.xml robots.txt _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verificar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

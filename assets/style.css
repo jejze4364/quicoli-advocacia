@@ -269,3 +269,15 @@ details[open] summary::after { content: "–"; }
   .tabela td::before { content: attr(data-l); display: block; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--bronze); }
   .tabela .nowrap { white-space: normal; }
 }
+
+/* Artigos */
+a.post { text-decoration: none; color: var(--grafite); transition: border-color .2s, transform .2s; }
+a.post:hover { border-color: var(--bronze); color: var(--grafite); }
+.post .resumo { font-size: .92rem; color: #4a4f54; }
+.post .soon { color: var(--petroleo); }
+.meta { font-size: .88rem; color: #6d7276; margin-top: 1rem; }
+.artigo > p:first-child { font-size: 1.12rem; }
+.artigo h2 { font-size: 1.55rem; }
+.nota { margin: 40px 0 8px; padding: 18px 22px; background: var(--branco); border-left: 2px solid var(--bronze); font-size: .9rem; color: #4a4f54; }
+.fontes { font-size: .9rem; }
+.aside h3 + p { margin-top: -.2em; }
