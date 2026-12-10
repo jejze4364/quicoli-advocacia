@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jejze4364.github.io/quicoli-advocacia/sitemap.xml

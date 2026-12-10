@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -65,15 +66,32 @@
             <option>Família / patrimônio</option>
           </select>
         </div>
-        <div class="full"><label for="assunto">Assunto</label>
+        <div><label for="area">Área de interesse</label>
+          <select id="area" name="area">
+            <option value="">Ainda não sei</option>
+            <option>Direito empresarial e contratos</option><option>Planejamento tributário</option><option>Reestruturação de dívidas e recuperação de empresas</option><option>Planejamento patrimonial e sucessório</option><option>Compliance e LGPD</option><option>Assessoria jurídica mensal</option>
+          </select>
+        </div>
+        <div><label for="preferencia">Como prefere ser contatado?</label>
+          <select id="preferencia" name="preferencia" required>
+            <option>WhatsApp</option><option>Telefone</option><option>E-mail</option>
+          </select>
+        </div>
+        <div class="full"><label for="horario">Melhor horário</label>
+          <select id="horario" name="horario">
+            <option>Qualquer horário comercial</option><option>Manhã (9h às 12h)</option><option>Tarde (12h às 18h)</option>
+          </select>
+        </div>
+        <div class="full"><label for="assunto">Conte brevemente o que você precisa avaliar</label>
           <textarea id="assunto" name="assunto" maxlength="300" required></textarea>
           <div class="counter"><span class="js-count">0</span>/300</div>
         </div>
+        <div class="full"><label class="check"><input type="checkbox" name="newsletter"> Quero receber a newsletter mensal com mudanças legais relevantes.</label></div>
         <div class="full"><label class="check"><input type="checkbox" name="aceite" required> Li e concordo com a <a href="privacidade.html">política de privacidade</a>.</label></div>
         <div class="full">
           <button class="btn btn-primary" type="submit">Enviar mensagem</button>
           <p class="form-status" role="status" aria-live="polite"></p>
-          <p class="form-note">Ao enviar, seu aplicativo de e-mail será aberto com a mensagem preenchida.</p>
+          <p class="form-note">Seus dados são usados apenas para retornar o contato, conforme a política de privacidade.</p>
         </div>
       </div>
     </form>
@@ -86,6 +104,16 @@
         <li><strong>Atendimento</strong>Segunda a sexta, das 9h às 18h</li>
       </ul>
     </aside>
+  </div>
+</section>
+<section class="white">
+  <div class="container prose">
+    <span class="eyebrow">Perguntas frequentes</span>
+    <h2 style="margin-top:0">Antes da primeira conversa</h2>
+    <details><summary>Como funciona a primeira reunião?</summary><p>É uma conversa de cerca de uma hora, presencial ou online, para entender o contexto, os objetivos e as preocupações. Ao final, combinamos se faz sentido seguir e, nesse caso, enviamos uma proposta por escrito.</p></details>
+    <details><summary>O que devo levar?</summary><p>Depende do tema. Para empresas, contrato social e principais contratos ajudam. Para planejamento patrimonial, uma relação dos bens. Se não tiver nada em mãos, a conversa acontece do mesmo jeito.</p></details>
+    <details><summary>As informações que eu compartilhar ficam protegidas?</summary><p>Sim. Tudo o que é tratado com a advogada está protegido pelo sigilo profissional, e os dados pessoais seguem a Lei Geral de Proteção de Dados.</p></details>
+    <details><summary>Vocês atendem fora da cidade?</summary><p>Sim. As reuniões podem ser online, e a atuação consultiva não depende de presença física.</p></details>
   </div>
 </section>
 
@@ -130,6 +158,7 @@
     <p class="disclaimer" style="margin-top:18px;font-size:.8rem">As informações deste site têm caráter informativo e não substituem a análise do caso concreto.</p>
   </div>
 </footer>
+<a class="whats" href="https://wa.me/5500000000000" rel="noopener" aria-label="Conversar pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg></a>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
