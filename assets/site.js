@@ -38,7 +38,7 @@
       window.location.href = 'mailto:' + form.dataset.email +
         '?subject=' + encodeURIComponent('Contato pelo site — ' + d.get('nome')) +
         '&body=' + encodeURIComponent(corpo);
-      status.textContent = 'Abrimos seu aplicativo de e-mail com a mensagem pronta. Obrigada pelo contato.';
+      status.textContent = 'Tentamos abrir seu aplicativo de e-mail com a mensagem pronta. Se ele não abrir, escreva para ' + form.dataset.email + '.';
     });
   }
 
