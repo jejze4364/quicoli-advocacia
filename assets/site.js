@@ -110,6 +110,7 @@
         horario: String(d.get('horario') || ''),
         assunto: String(d.get('assunto') || '').trim(),
         newsletter: d.get('newsletter') ? 'sim' : 'não',
+        whatsapp: d.get('whatsapp') ? 'sim' : 'não',
         pagina: location.pathname.split('/').pop() || 'contato.html'
       };
       botao.disabled = true;

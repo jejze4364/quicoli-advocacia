@@ -9,7 +9,7 @@ from urllib.parse import urlparse, unquote
 raiz = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 padrao = re.compile(r'(?:href|src)="([^"]+)"')
 quebrados = []
-paginas = [p for p in raiz.rglob("*.html") if ".git" not in p.parts]
+paginas = [p for p in raiz.rglob("*.html") if not {".git", "disparos", "_site"} & set(p.relative_to(raiz).parts)]
 for pagina in paginas:
     for alvo in padrao.findall(pagina.read_text(encoding="utf-8")):
         u = urlparse(alvo)

@@ -541,7 +541,8 @@ def contato():
           <textarea id="assunto" name="assunto" maxlength="300" required></textarea>
           <div class="counter"><span class="js-count">0</span>/300</div>
         </div>
-        <div class="full"><label class="check"><input type="checkbox" name="newsletter"> Quero receber a newsletter mensal com mudanças legais relevantes.</label></div>
+        <div class="full"><label class="check"><input type="checkbox" name="newsletter"> Quero receber por e-mail a newsletter mensal com mudanças legais relevantes.</label></div>
+        <div class="full"><label class="check"><input type="checkbox" name="whatsapp"> Aceito receber conteúdos informativos pelo WhatsApp. Posso cancelar a qualquer momento respondendo "sair".</label></div>
         <div class="full"><label class="check"><input type="checkbox" name="aceite" required> Li e concordo com a <a href="privacidade.html">política de privacidade</a>.</label></div>
         <div class="full">
           <button class="btn btn-primary" type="submit">Enviar mensagem</button>

@@ -10,8 +10,9 @@ Site institucional, identidade visual e material de estratégia da Quicoli Advoc
 | `fonte/` | Gerador do site (`build.py`), artigos (`artigos.py`) e verificador de links |
 | `docs/` | Estrutura jurídica, manual de marca, carta de serviços, plano de negócios, comercial, checklist OAB, calendário editorial e modelos |
 | `marca/` | Logotipos em SVG (horizontal, vertical, negativo, monocromático, símbolo) e paleta |
-| `planilha/` | Código do Google Apps Script que grava os interessados numa planilha |
-| `.github/workflows/` | Verificação automática e publicação no GitHub Pages |
+| `planilha/` | Código do Google Apps Script que grava os interessados numa planilha e entrega os contatos autorizados |
+| `disparos/` | Central de disparos: fila de conteúdos enviados por e-mail, LinkedIn e WhatsApp (veja [disparos/README.md](disparos/README.md)) |
+| `.github/workflows/` | Verificação e publicação no GitHub Pages; disparos agendados |
 
 ## Publicar no GitHub Pages
 

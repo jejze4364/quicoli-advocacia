@@ -1,6 +1,6 @@
 // Painel de interessados — lê e atualiza o banco de dados do Claude
 {
-  const STATUS = ['Novo', 'Em contato', 'Reunião agendada', 'Proposta enviada', 'Cliente', 'Sem interesse'];
+  const STATUS = ['Novo', 'Em contato', 'Reunião agendada', 'Proposta enviada', 'Cliente', 'Sem interesse', 'Descadastrado'];
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = (iso) => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
@@ -69,7 +69,7 @@
   function render() { renderResumo(); renderTabela(); rotular(); renderNews(); }
 
   function csv(linhas) {
-    const cols = ['nome', 'email', 'telefone', 'perfil', 'area', 'preferencia', 'horario', 'assunto', 'status', 'notas', 'newsletter', 'criadoEm', 'atualizadoEm'];
+    const cols = ['nome', 'email', 'telefone', 'perfil', 'area', 'preferencia', 'horario', 'assunto', 'status', 'notas', 'newsletter', 'whatsapp', 'criadoEm', 'atualizadoEm'];
     const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     return [cols.join(';')].concat(linhas.map((c) => cols.map((k) => q(c.data[k])).join(';'))).join('\n');
   }

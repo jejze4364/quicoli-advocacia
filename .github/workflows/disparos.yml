@@ -1,0 +1,74 @@
+name: Disparos
+
+# Terças e quintas, 8h de Brasília (11h UTC), e a cada mudança na fila.
+on:
+  schedule:
+    - cron: "5 11 * * 2,4"
+  push:
+    branches: [main]
+    paths: ["disparos/**"]
+  pull_request:
+    paths: ["disparos/**"]
+  workflow_dispatch:
+    inputs:
+      item:
+        description: "Enviar só este item agora (nome do arquivo em disparos/fila, sem .md). Vazio = o que estiver no horário."
+        required: false
+      simular:
+        description: "Apenas simular (não envia nada)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: disparos
+  cancel-in-progress: false
+
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    env:
+      CONTATOS_URL: ${{ secrets.CONTATOS_URL }}
+      CONTATOS_TOKEN: ${{ secrets.CONTATOS_TOKEN }}
+      BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+      BREVO_LIST_ID: ${{ vars.BREVO_LIST_ID }}
+      EMAIL_REMETENTE: ${{ vars.EMAIL_REMETENTE }}
+      EMAIL_NOME: ${{ vars.EMAIL_NOME }}
+      OAB_INSCRICAO: ${{ vars.OAB_INSCRICAO }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+      LINKEDIN_AUTOR: ${{ vars.LINKEDIN_AUTOR }}
+      WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+      WHATSAPP_NUMERO_ID: ${{ vars.WHATSAPP_NUMERO_ID }}
+      WHATSAPP_MODELO: ${{ vars.WHATSAPP_MODELO }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testes
+        run: python3 -m unittest discover -s disparos/testes
+      - name: Verificação e simulação (sempre)
+        run: python3 disparos/disparar.py --simular
+      - name: Envio
+        if: >-
+          github.event_name == 'schedule' ||
+          github.event_name == 'push' ||
+          (github.event_name == 'workflow_dispatch' && !inputs.simular)
+        env:
+          ITEM: ${{ inputs.item }}
+        run: |
+          if [ -n "$ITEM" ]; then
+            python3 disparos/disparar.py --item "$ITEM" --agora
+          else
+            python3 disparos/disparar.py
+          fi
+      - name: Registrar o que foi enviado
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          git config user.name "central-de-disparos"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add disparos/fila
+          git diff --cached --quiet || (git commit -m "Disparos: registra envios" && git push)
