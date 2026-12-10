@@ -281,3 +281,5 @@ a.post:hover { border-color: var(--bronze); color: var(--grafite); }
 .nota { margin: 40px 0 8px; padding: 18px 22px; background: var(--branco); border-left: 2px solid var(--bronze); font-size: .9rem; color: #4a4f54; }
 .fontes { font-size: .9rem; }
 .aside h3 + p { margin-top: -.2em; }
+.newsletter .nl-status { grid-column: 1 / -1; margin: 0; }
+.newsletter .nl-status:empty { display: none; }
